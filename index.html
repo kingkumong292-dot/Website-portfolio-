@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renan O. Togonon – Aspiring Electrical & IT Hardware Technician (BSIT)</title>
+<meta name="description" content="Portfolio of Renan O. Togonon, a BSIT student focused on electrical troubleshooting, computer hardware repair, and web systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --paper:#eef2f1;      /* schematic paper */
+  --ink:#16213a;        /* enamel navy */
+  --muted:#4d5870;
+  --copper:#b4622a;     /* copper wire */
+  --copper-soft:#f0dccb;
+  --red:#c7392f; --blue:#2b63b8; --yellow:#d9a21b; --green:#2f8a57; /* wire insulation */
+  --line:#c9d3d1;
+  --card:#fbfcfb;
+  --display:"Archivo","Segoe UI",Arial,sans-serif;
+  --body:"Literata",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;z-index:-1}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;font-stretch:112%}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.sec-head::after{content:"";flex:1;height:3px;background:var(--copper);border-radius:2px}
+.sec-head h2{margin:0}
+
+/* ===== Nav ===== */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(238,242,241,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.nav strong{font-family:var(--display);font-weight:800}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav a{font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--copper)}
+
+/* ===== Hero ===== */
+.hero{padding:56px 0 40px}
+.role{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--copper);margin:.2em 0 1em}
+.bio{max-width:60ch;margin:0 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 18px;border:2px solid var(--ink);border-radius:6px;font-family:var(--display);font-weight:700;text-decoration:none;color:var(--ink);background:var(--card)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn.primary:hover{background:#8f4a1d;border-color:#8f4a1d}
+
+/* The one memorable thing: a power switch that energizes a circuit trace */
+.circuit{margin-top:36px;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.switch{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;cursor:pointer}
+.switch input{position:absolute;opacity:0}
+.track{width:56px;height:30px;border-radius:15px;background:#aab4c0;position:relative;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{transform:translateX(26px)}
+.switch input:focus-visible + .track{outline:3px solid var(--copper);outline-offset:3px}
+.trace{flex:1;min-width:200px;height:34px}
+.trace path{fill:none;stroke:#aab4c0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.led{fill:#d4d9de;stroke:var(--ink);stroke-width:2}
+.circuit.on .trace path{stroke:var(--copper);stroke-dasharray:8 8;animation:flow 1s linear infinite}
+.circuit.on .led{fill:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+.status{font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--muted);min-width:9ch}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+/* ===== Cards / projects ===== */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin-bottom:0}
+.card dl{margin:0}
+.card dt{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--copper);margin-top:8px}
+.card dd{margin:2px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-family:var(--display);font-size:.8rem;font-weight:600;background:var(--copper-soft);border-radius:4px;padding:2px 8px}
+.card .more{margin-top:auto;padding-top:8px;font-family:var(--display);font-weight:700}
+
+/* ===== Skills: color-coded like wire insulation ===== */
+.skill{border-left:8px solid var(--c);}
+.skill h3{color:var(--c)}
+.skill ul{margin:0;padding-left:1.1em}
+
+/* ===== Experience ===== */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--ink)}
+.timeline li{position:relative;margin-bottom:26px}
+.timeline li::before{content:"";position:absolute;left:-31px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--copper);border:3px solid var(--paper)}
+.timeline .when{font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--muted)}
+.timeline h3{margin:0}
+
+/* ===== Contact ===== */
+form{display:grid;gap:14px;max-width:520px}
+label{font-family:var(--display);font-weight:700;font-size:.95rem}
+input,textarea{width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:6px;font:inherit;background:var(--card)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:44px 0}
+  .nav strong{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .circuit.on .trace path{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>RT</strong>
+    <nav aria-label="Main"><ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== a. HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Renan O. Togonon</h1>
+    <p class="role">Aspiring Electrical & IT Hardware Technician</p>
+    <p class="bio">I troubleshoot, test, and repair simple electrical circuits, wiring, and computer‑related hardware. I want to start my career in hardware maintenance, electrical troubleshooting, and keep building combined IT‑electrical hands‑on skills.</p>
+    <div class="links">
+      <a class="btn primary" href="resume.pdf" download>Download resume</a>
+      <a class="btn" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="circuit" id="circuit">
+      <label class="switch">
+        <input type="checkbox" id="power" role="switch" aria-label="Run the code">
+        <span class="track"></span>
+        <span>Run</span>
+      </label>
+      <svg class="trace" viewBox="0 0 300 34" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M2 17 H70 L82 5 L96 29 L110 5 L124 29 L136 17 H250"/>
+        <circle class="led" cx="268" cy="17" r="12"/>
+      </svg>
+      <span class="status" id="status" aria-live="polite">Idle</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== b. PROJECTS ===== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Basic Electrical Circuit Troubleshooting</h3>
+        <dl>
+          <dt>Problem solved</dt>
+          <p>Faulty simple circuits with no power, intermittent lights, or blown fuses.</p>
+          <dt>Tools & Materials</dt>
+          <dd class="tags"><span class="tag">Multimeter</span><span class="tag">Soldering Iron</span><span class="tag">Breadboard</span><span class="tag">Resistors, LED, Fuse</span></dd>
+          <dt>My role</dt>
+          <dd>I performed visual inspection, used the multimeter to test voltage and continuity, replaced defective parts, then tested the whole circuit to confirm it works.</dd>
+        </dl>
+        <a class="more" href="#">View code / documentation</a>
+      </article>
+
+      <article class="card">
+        <h3>Home Extension Wiring (Low‑Voltage Demo Setup)</h3>
+        <dl>
+          <dt>Problem solved</dt>
+          <p>Unsafe, messy temporary wiring that causes loose connections and intermittent power.</p>
+          <dt>Tools & Materials</dt>
+          <dd class="tags"><span class="tag">Wire Cutters</span><span class="tag">Electrical Tape</span><span class="tag">Terminal Blocks</span><span class="tag">Insulated Wires, Test Lamp</span></dd>
+          <dt>My role</dt>
+          <dd>I planned the simple wiring layout, stripped and secured wires properly, checked for short circuits before powering the circuit.</dd>
+        </dl>
+        <a class="more" href="#">View code / documentation</a>
+      </article>
+
+      <article class="card">
+        <h3>Arduino‑Controlled LED Indicator Circuit</h3>
+        <dl>
+          <dt>Problem solved</dt>
+          <p>Need a simple automatic light system that turns ON when motion is detected.</p>
+          <dt>Tech stack</dt>
+          <dd class="tags"><span class="tag">Arduino Uno</span><span class="tag">PIR Sensor</span><span class="tag">C++</span><span class="tag">LED, Resistor</span></dd>
+          <dt>My role</dt>
+          <dd>I assembled all hardware connections, tested each component, uploaded and adjusted the simple code, fixed loose wiring faults.</dd>
+        </dl>
+        <a class="more" href="#">View code</a>
+      </article>
+
+      <article class="card">
+        <h3>Computer Power Supply Unit (PSU) Basic Testing</h3>
+        <dl>
+          <dt>Problem solved</dt>
+          <p>Desktop units that will not power on, caused by a faulty power supply.</p>
+          <dt>Tools & Materials</dt>
+          <dd class="tags"><span class="tag">Multimeter</span><span class="tag">PSU Tester</span><span class="tag">Screwdriver Set</span></dd>
+          <dt>My role</dt>
+          <dd>I disassembled the casing safely, used the tester and multimeter to verify output voltages, identified whether the PSU failed or the fault was from another PC part.</dd>
+        </dl>
+        <a class="more" href="#">View documentation</a>
+      </article>
+
+      <article class="card">
+        <h3>This Portfolio Website</h3>
+        <dl>
+          <dt>Problem solved</dt>
+          <p>Show my electrical and hardware skills and projects for employers in one public page.</p>
+          <dt>Tech stack</dt>
+          <dd class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></dd>
+          <dt>My role</dt>
+          <dd>I wrote all my project content, created the GitHub repository, and deployed the live website. An AI assistant helped me with the layout code.</dd>
+        </dl>
+        <a class="more" href="#">View source code</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== c. SKILLS ===== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Technical skills</h2></div>
+    <div class="grid">
+      <div class="card skill" style="--c:var(--red)"><h3>Electrical Troubleshooting</h3><ul><li>Continuity and voltage testing using multimeter</li><li>Breadboard circuit assembly</li><li>Simple soldering</li><li>Basic short‑circuit and fault checking</li><li>Proper electrical safety practice</li></ul></div>
+      <div class="card skill" style="--c:var(--blue)"><h3>IT Hardware Repair</h3><ul><li>Desktop PC disassembly and inspection</li><li>Power supply unit testing</li><li>Component identification</li></ul></div>
+      <div class="card skill" style="--c:var(--yellow)"><h3>Software & Systems</h3><ul><li>Basic Arduino / C++ simple code</li><li>HTML, CSS</li><li>Cybersecurity awareness</li><li>IoT security basics</li></ul></div>
+      <div class="card skill" style="--c:var(--green)"><h3>Soft Skills</h3><ul><li>Reading simple circuit diagrams</li><li>Explaining faults in clear simple terms</li><li>Following safety procedures</li><li>English and Filipino</li></ul></div>
+      <div class="card skill" style="--c:var(--copper)"><h3>Tools</h3><ul><li>Git & GitHub</li><li>GitHub Pages, Vercel, Netlify</li><li>VS Code</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== d. EXPERIENCE & CREDENTIALS ===== -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience &amp; credentials</h2></div>
+    <ul class="timeline">
+      <li><span class="when">Personal Practice</span>
+        <h3>Hardware & Electrical Troubleshooting Practice</h3>
+        <p>Basic electrical circuit troubleshooting and hardware testing as personal practice, plus IT capstone system documentation and hardware feature research.</p></li>
+      <li><span class="when">2026</span>
+        <h3>Webinar Certificates</h3>
+        <p>Cloud IoT Cybersecurity – Protecting the Data in Connected System (Sept 22,2026) · Connected but Protected: Cybersecurity and Digital Security in the Internet of Things (Sept 26,2026)</p>
+        <img src="cert_cloudiot.jpg" alt="Cloud IoT Cybersecurity Certificate" style="max-width:420px; margin-top:8px;">
+        <img src="cert_protected.jpg" alt="Connected but Protected Webinar Certificate" style="max-width:420px; margin-top:12px;">
+      </li>
+      <li><span class="when">Current</span>
+        <h3>BS Information Technology – Cavite State University Bacoor Campus</h3>
+        <p>Year and section: BSIT 3‑3 | Relevant coursework: Web Systems, Database Management, Networking, Systems Analysis and Design, Risk Management, Capstone Project.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== e. CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2></div>
+    <p>Email me at <a href="mailto:renan.togon
